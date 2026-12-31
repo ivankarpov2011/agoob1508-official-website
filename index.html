@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="ru" data-theme="win95">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AGoob1508 — Официальный сайт</title>
+<link rel="icon" type="image/png" href="Assets/images/icon.png">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<!-- ЭКРАН ЗАГРУЗКИ -->
+<div id="boot-screen" class="boot-screen" aria-hidden="true">
+  <div class="boot-logo">
+    <img src="Assets/images/logo.png" alt="AGoob1508 Production" class="boot-logo-img">
+    <div class="boot-title">Windows</div>
+    <div class="boot-subtitle">Официальный сайт AGoob1508</div>
+  </div>
+  <div class="boot-loading">Загрузка...</div>
+  <div class="boot-bar"><div class="boot-bar-fill"></div></div>
+</div>
+
+<!-- РАБОЧИЙ СТОЛ -->
+<div id="desktop" class="desktop">
+
+  <canvas id="snow-canvas" class="snow-canvas" aria-hidden="true"></canvas>
+
+  <nav class="desktop-icons" aria-label="Иконки рабочего стола">
+    <div class="desktop-icon" data-open="about" tabindex="0" role="button" aria-label="О проекте">
+      <div class="icon-img"><img src="Assets/images/icon_about.png" alt=""></div>
+      <div class="icon-label">О проекте</div>
+    </div>
+
+    <div class="desktop-icon" data-open="games" tabindex="0" role="button" aria-label="Игры">
+      <div class="icon-img"><img src="Assets/images/icon_games.png" alt=""></div>
+      <div class="icon-label">Игры</div>
+    </div>
+
+    <div class="desktop-icon" data-open="faq" tabindex="0" role="button" aria-label="ЧаВо">
+      <div class="icon-img"><img src="Assets/images/icon_faq.png" alt=""></div>
+      <div class="icon-label">ЧаВо</div>
+    </div>
+
+    <div class="desktop-icon desktop-icon-newyear" data-open="newyear"
+         tabindex="0" role="button" aria-label="С Новым годом!">
+      <div class="icon-img"><img src="Assets/images/christmas-tree.png" alt=""></div>
+      <div class="icon-label">С Новым годом!</div>
+    </div>
+  </nav>
+
+  <!-- Окно: О проекте -->
+  <section class="window" id="window-about" data-window="about" style="display:none;">
+    <header class="title-bar">
+      <div class="title-text">О проекте</div>
+      <div class="title-buttons">
+        <button class="btn-min" title="Свернуть">_</button>
+        <button class="btn-max" title="Развернуть">□</button>
+        <button class="btn-close" title="Закрыть">×</button>
+      </div>
+    </header>
+    <div class="window-body">
+      <h2>О проекте</h2>
+      <p>Добро пожаловать на официальный ретро-сайт <b>AGoob1508</b>! Это стилизованная
+         имитация интерфейса Windows 95/98/2000/ME/XP.</p>
+
+      <h2>Об авторе</h2>
+      <p><b>AGoob1508</b> — разработчик, музыкант и любитель ретро-компьютеров.</p>
+
+      <h2>Ссылки</h2>
+      <ul class="links-list">
+        <li><a href="https://gamejolt.com/@agoob1508" target="_blank" rel="noopener">GameJolt</a></li>
+        <li><a href="https://t.me/agoob1508_live" target="_blank" rel="noopener">Telegram</a></li>
+        <li><a href="https://www.youtube.com/@AGoob1508" target="_blank" rel="noopener">YouTube</a></li>
+        <li><a href="https://x.com/agoob1508_alt" target="_blank" rel="noopener">X (Twitter)</a></li>
+        <li><a href="https://m.vk.ru/agoob1508" target="_blank" rel="noopener">VKontakte</a></li>
+        <li><a href="https://scratch.mit.edu/users/AGoob1508/" target="_blank" rel="noopener">Scratch</a></li>
+        <li><a href="https://soundcloud.com/agoob1508" target="_blank" rel="noopener">SoundCloud</a></li>
+        <li><a href="https://agoob1508.itch.io/" target="_blank" rel="noopener">Itch.io</a></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- Окно: Игры -->
+  <section class="window" id="window-games" data-window="games" style="display:none;">
+    <header class="title-bar">
+      <div class="title-text">Игры</div>
+      <div class="title-buttons">
+        <button class="btn-min" title="Свернуть">_</button>
+        <button class="btn-max" title="Развернуть">□</button>
+        <button class="btn-close" title="Закрыть">×</button>
+      </div>
+    </header>
+    <div class="window-body">
+      <h2>Игры</h2>
+      <p class="coming-soon">⚠ Игры пока в разработке / Coming soon ⚠</p>
+      <ul class="links-list">
+        <li><a href="https://gamejolt.com/@agoob1508" target="_blank" rel="noopener">GameJolt</a></li>
+        <li><a href="https://agoob1508.itch.io/" target="_blank" rel="noopener">Itch.io</a></li>
+      </ul>
+      <div class="empty-list">
+        <div class="empty-list-title">Список игр</div>
+        <div class="empty-list-item">(пусто — здесь скоро появятся игры)</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Окно: FAQ -->
+  <section class="window" id="window-faq" data-window="faq" style="display:none;">
+    <header class="title-bar">
+      <div class="title-text">ЧаВо (FAQ)</div>
+      <div class="title-buttons">
+        <button class="btn-min" title="Свернуть">_</button>
+        <button class="btn-max" title="Развернуть">□</button>
+        <button class="btn-close" title="Закрыть">×</button>
+      </div>
+    </header>
+    <div class="window-body">
+      <h2>Часто задаваемые вопросы</h2>
+      <div class="faq" id="faq-list"></div>
+    </div>
+  </section>
+
+  <!-- Окно: Настройки -->
+  <section class="window" id="window-settings" data-window="settings" style="display:none;">
+    <header class="title-bar">
+      <div class="title-text">Настройки</div>
+      <div class="title-buttons">
+        <button class="btn-min" title="Свернуть">_</button>
+        <button class="btn-max" title="Развернуть">□</button>
+        <button class="btn-close" title="Закрыть">×</button>
+      </div>
+    </header>
+    <div class="window-body">
+      <h2>Настройки</h2>
+      <div class="settings-row">
+        <label for="theme-select">Тема оформления:</label>
+        <select id="theme-select">
+          <option value="win95">Windows 95/98</option>
+          <option value="win2000">Windows 2000/ME</option>
+          <option value="winxp">Windows XP (Luna)</option>
+          <option value="newyear">🎄 Новогодняя (Snow)</option>
+        </select>
+      </div>
+      <div class="settings-row">
+        <label for="wallpaper-select">Обои:</label>
+        <select id="wallpaper-select">
+          <option value="default">Стандартные для темы</option>
+          <option value="teal">Бирюзовый (Teal)</option>
+          <option value="blue">Синий градиент</option>
+          <option value="bliss">Bliss (холм)</option>
+          <option value="snow">Снежная ночь</option>
+        </select>
+      </div>
+      <div class="settings-row">
+        <label>Звуки:</label>
+        <button id="sound-toggle-btn" class="win-btn">Вкл / Выкл</button>
+      </div>
+      <div class="settings-row">
+        <label>Снегопад:</label>
+        <button id="snow-toggle-btn" class="win-btn">Вкл / Выкл</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Окно: С Новым годом! -->
+  <section class="window" id="window-newyear" data-window="newyear" style="display:none;">
+    <header class="title-bar title-bar-newyear">
+      <div class="title-text">🎄 С Новым годом, AGoob1508!</div>
+      <div class="title-buttons">
+        <button class="btn-min" title="Свернуть">_</button>
+        <button class="btn-max" title="Развернуть">□</button>
+        <button class="btn-close" title="Закрыть">×</button>
+      </div>
+    </header>
+    <div class="window-body newyear-body">
+      <div class="garland" aria-hidden="true">
+        <span></span><span></span><span></span><span></span><span></span>
+        <span></span><span></span><span></span><span></span><span></span>
+      </div>
+
+      <h2>С наступающим Новым годом!</h2>
+      <p>До Нового года осталось:</p>
+      <div class="ny-countdown">
+        <div class="ny-cell"><b id="ny-days">00</b><span>дней</span></div>
+        <div class="ny-cell"><b id="ny-hours">00</b><span>часов</span></div>
+        <div class="ny-cell"><b id="ny-mins">00</b><span>минут</span></div>
+        <div class="ny-cell"><b id="ny-secs">00</b><span>секунд</span></div>
+      </div>
+
+      <p class="ny-text">
+        Пусть в новом году будет больше пикселей, меньше багов,
+        стабильного интернета и тёплых воспоминаний о Windows 98.
+      </p>
+
+      <div class="ny-snowman">
+        <img src="Assets/images/snowman.png" alt="Снеговик" class="pixel-icon">
+      </div>
+
+      <div class="ny-actions">
+        <button class="win-btn" id="ny-fireworks">🎆 Хлопушка</button>
+        <button class="win-btn" id="ny-bells">🔔 Куранты</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Меню Пуск -->
+  <div id="start-menu" class="start-menu" style="display:none;" role="menu">
+    <div class="start-menu-header">
+      <img src="Assets/images/logo.png" alt="" class="start-menu-avatar">
+      <span>AGoob1508</span>
+    </div>
+    <div class="start-menu-items">
+      <div class="start-item" data-open="about" role="menuitem">О проекте</div>
+      <div class="start-item" data-open="games" role="menuitem">Игры</div>
+      <div class="start-item" data-open="faq" role="menuitem">ЧаВо</div>
+      <div class="start-item" data-open="newyear" role="menuitem">🎄 С Новым годом!</div>
+      <div class="start-item" data-open="settings" role="menuitem">Настройки</div>
+      <div class="start-item start-shutdown" data-action="shutdown" role="menuitem">Выключить</div>
+    </div>
+  </div>
+
+  <!-- Плеер -->
+  <div id="player" class="player" style="display:none;">
+    <div class="player-header">
+      <span>Winamp (ретро)</span>
+      <button class="player-close" id="player-close">×</button>
+    </div>
+    <div class="player-display">
+      <div class="player-track" id="player-track">— нет трека —</div>
+      <div class="player-time" id="player-time">00:00</div>
+    </div>
+    <div class="player-progress" id="player-progress-bar" title="Перемотка">
+      <div class="player-progress-fill" id="player-progress"></div>
+    </div>
+    <div class="player-controls">
+      <button id="player-prev">◀◀</button>
+      <button id="player-play">▶</button>
+      <button id="player-next">▶▶</button>
+      <button id="player-stop">■</button>
+    </div>
+    <div class="player-volume">
+      <span>🔈</span>
+      <input type="range" id="player-volume" min="0" max="100" value="40">
+    </div>
+    <div class="player-list" id="player-list"></div>
+  </div>
+
+  <!-- Панель задач -->
+  <footer class="taskbar" id="taskbar">
+    <button class="start-btn" id="start-btn" aria-label="Меню Пуск">
+      <img src="Assets/images/menu.png" alt="" class="start-flag-img">
+      <span>Пуск</span>
+    </button>
+    <div class="taskbar-sep"></div>
+    <div class="taskbar-windows" id="taskbar-windows"></div>
+
+    <div class="taskbar-garland" aria-hidden="true">
+      <span></span><span></span><span></span><span></span><span></span><span></span>
+    </div>
+
+    <div class="tray" id="tray">
+      <div class="tray-icon" id="tray-sound" title="Звук вкл/выкл" role="button" tabindex="0">🔊</div>
+      <div class="tray-icon" id="tray-music" title="Плеер" role="button" tabindex="0">♪</div>
+      <div class="tray-icon" id="tray-theme" title="Сменить тему" role="button" tabindex="0">🎨</div>
+      <div class="tray-ny" id="tray-ny" title="До Нового года">🎄 <span id="tray-ny-time">0д 00ч</span></div>
+      <div class="tray-clock" id="tray-clock">00:00</div>
+    </div>
+  </footer>
+</div>
+
+<!-- BSOD -->
+<div id="bsod" class="bsod" style="display:none;" role="alert">
+  <div class="bsod-content">
+    <p>A problem has been detected and Windows has been shut down to prevent damage
+       to your computer.</p>
+    <p>INACCESSIBLE_BOOT_DEVICE</p>
+    <p>If this is the first time you've seen this Stop error screen,
+       restart your computer.</p>
+    <p>Technical information:</p>
+    <p>*** STOP: 0x0000007B (0xF78D2524, 0xC0000034, 0x00000000, 0x00000000)</p>
+    <p>*** INACCESSIBLE_BOOT_DEVICE</p>
+    <p class="bsod-press">
+      Нажмите <button id="bsod-reboot" class="bsod-btn">Перезагрузить</button>,
+      чтобы вернуться на главную. <span class="bsod-caret">_</span>
+    </p>
+    <p class="bsod-timer">Автоматическая перезагрузка через <span id="bsod-countdown">10</span> сек...</p>
+  </div>
+</div>
+
+<script src="scripts.js"></script>
+</body>
+</html>
