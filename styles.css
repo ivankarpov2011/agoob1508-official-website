@@ -1,0 +1,591 @@
+/* ═══════════════════════════════════════════════════════════
+   ШРИФТЫ (локальный TTF)
+   ═══════════════════════════════════════════════════════════ */
+@font-face {
+  font-family: "AGoobFont";
+  src: url("Assets/fonts/fonts.ttf") format("truetype");
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* ═══════════════════════════════════════════════════════════
+   СТИЛИ РЕТРО-САЙТА — FINAL v1.0
+   ═══════════════════════════════════════════════════════════ */
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0; padding: 0;
+  width: 100%; height: 100%;
+  overflow: hidden;
+  font-family: "AGoobFont", "MS Sans Serif", "Tahoma", "Pixelated MS Sans Serif", sans-serif;
+  font-size: 12px;
+  cursor: default;
+  user-select: none;
+}
+
+/* Пиксельный рендер шрифта */
+.boot-title, .start-menu-header, .title-text, .desktop-icon .icon-label,
+.tray-clock, .taskbar-window-btn, .start-btn {
+  -webkit-font-smoothing: none;
+  font-smooth: never;
+}
+
+/* ---------- Темы ---------- */
+:root,
+[data-theme="win95"] {
+  --win-bg: #c0c0c0;  --win-dark: #808080;  --win-darker: #404040;
+  --win-light: #ffffff;
+  --title-bg: #000080; --title-bg-inactive: #808080; --title-fg: #ffffff;
+  --desktop-bg: #008080;
+  --btn-bg: #c0c0c0;  --btn-fg: #000000;
+  --taskbar-bg: #c0c0c0; --taskbar-fg: #000000;
+  --start-bg: #c0c0c0;
+}
+[data-theme="win2000"] {
+  --win-bg: #d4d0c8;  --win-dark: #808080;  --win-darker: #404040;
+  --win-light: #ffffff;
+  --title-bg: #0a246a; --title-bg-inactive: #7b9ebd; --title-fg: #ffffff;
+  --desktop-bg: #3a6ea5;
+  --btn-bg: #d4d0c8;  --btn-fg: #000000;
+  --taskbar-bg: #d4d0c8; --taskbar-fg: #000000;
+  --start-bg: #d4d0c8;
+}
+[data-theme="winxp"] {
+  --win-bg: #ece9d8;  --win-dark: #aca899;  --win-darker: #716f64;
+  --win-light: #ffffff;
+  --title-bg: #0054e3; --title-bg-inactive: #7ba2e7; --title-fg: #ffffff;
+  --desktop-bg: #3a6ea5;
+  --btn-bg: #ece9d8;  --btn-fg: #000000;
+  --taskbar-bg: #245edb; --taskbar-fg: #ffffff;
+  --start-bg: #3c8a3c;
+}
+[data-theme="newyear"] {
+  --win-bg: #eef4fb;  --win-dark: #9fb3c8;  --win-darker: #5d7896;
+  --win-light: #ffffff;
+  --title-bg: #1e4f8a; --title-bg-inactive: #8ea9c6; --title-fg: #ffffff;
+  --desktop-bg: #0b2545;
+  --btn-bg: #e3edf8;  --btn-fg: #000000;
+  --taskbar-bg: #d6e4f2; --taskbar-fg: #000000;
+  --start-bg: #e3edf8;
+}
+
+/* ---------- Рабочий стол ---------- */
+.desktop {
+  position: relative; width: 100%; height: 100%;
+  background-color: var(--desktop-bg);
+  background-position: center center;
+  background-repeat: no-repeat;
+  background-size: cover;
+  overflow: hidden;
+  transition: background-image 0.35s ease;
+}
+
+[data-theme="win95"]   .desktop:not([data-wallpaper]) {
+  background-image: url("Assets/images/windows-95-98.png");
+  background-color: #008080;
+}
+[data-theme="win2000"] .desktop:not([data-wallpaper]) {
+  background-image: url("Assets/images/windows-2000-me.png");
+  background-color: #3a6ea5;
+}
+[data-theme="winxp"]   .desktop:not([data-wallpaper]) {
+  background-image: url("Assets/images/windows-xp.png");
+  background-color: #3a6ea5;
+}
+[data-theme="newyear"] .desktop:not([data-wallpaper]) {
+  background-image:
+    radial-gradient(circle at 50% 20%, #2a4d7a 0%, #0b2545 60%, #06162b 100%);
+  background-color: #0b2545;
+}
+
+.desktop[data-wallpaper="teal"]  {
+  background-image: url("Assets/images/windows-95-98.png");
+  background-color: #008080;
+}
+.desktop[data-wallpaper="blue"]  {
+  background-image: url("Assets/images/windows-2000-me.png");
+  background-color: #3a6ea5;
+}
+.desktop[data-wallpaper="bliss"] {
+  background-image: url("Assets/images/windows-xp.png");
+  background-color: #3a6ea5;
+}
+.desktop[data-wallpaper="snow"]  {
+  background-image:
+    radial-gradient(circle at 50% 20%, #2a4d7a 0%, #0b2545 60%, #06162b 100%);
+  background-color: #0b2545;
+}
+.desktop[data-wallpaper="snow"]::before {
+  content: "";
+  position: absolute; left: 0; right: 0; bottom: 0; height: 26%;
+  background:
+    radial-gradient(ellipse at 20% 100%, #ffffff 0 18%, transparent 19%),
+    radial-gradient(ellipse at 55% 100%, #f2f8ff 0 22%, transparent 23%),
+    radial-gradient(ellipse at 85% 100%, #ffffff 0 16%, transparent 17%),
+    linear-gradient(180deg, transparent, #eaf2fb 70%);
+  pointer-events: none;
+}
+
+/* ---------- Снег ---------- */
+.snow-canvas {
+  position: absolute; inset: 0;
+  width: 100%; height: 100%;
+  pointer-events: none;
+  z-index: 5;
+}
+
+/* ---------- Иконки ---------- */
+.desktop-icons {
+  position: absolute; top: 10px; left: 10px;
+  display: flex; flex-direction: column; gap: 12px;
+  z-index: 10;
+}
+.desktop-icon {
+  display: flex; flex-direction: column; align-items: center;
+  width: 84px; padding: 4px; cursor: pointer; outline: none;
+  border: 1px dotted transparent;
+}
+.desktop-icon:focus { border-color: #ffffff; }
+.desktop-icon .icon-img {
+  width: 40px; height: 40px;
+  display: flex; align-items: center; justify-content: center;
+}
+.desktop-icon .icon-img img {
+  width: 40px; height: 40px;
+  object-fit: contain;
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+  -ms-interpolation-mode: nearest-neighbor;
+}
+.desktop-icon .icon-label {
+  margin-top: 4px; font-size: 11px; color: #ffffff;
+  text-align: center; text-shadow: 1px 1px 1px #000;
+  word-wrap: break-word; line-height: 1.2;
+}
+.desktop-icon:hover .icon-img,
+.desktop-icon:focus .icon-img { outline: 1px dotted #ffffff; }
+.desktop-icon:active .icon-img { filter: brightness(0.8); }
+.desktop-icon-newyear .icon-label { color: #fff7c2; }
+
+/* ---------- Окна ---------- */
+.window {
+  position: absolute; min-width: 300px; max-width: 90vw;
+  background: var(--win-bg);
+  border: 2px solid;
+  border-color: var(--win-light) var(--win-darker) var(--win-darker) var(--win-light);
+  box-shadow: 2px 2px 0 rgba(0,0,0,0.4);
+  z-index: 100; display: flex; flex-direction: column;
+  animation: win-open 0.15s ease-out;
+}
+@keyframes win-open {
+  from { transform: scale(0.95); opacity: 0; }
+  to   { transform: scale(1);    opacity: 1; }
+}
+.window.active { z-index: 200; }
+
+.title-bar {
+  display: flex; align-items: center; justify-content: space-between;
+  height: 22px; padding: 0 4px;
+  background: linear-gradient(90deg, var(--title-bg), var(--title-bg));
+  color: var(--title-fg); font-weight: bold; font-size: 12px;
+  cursor: move; user-select: none;
+}
+.window.active .title-bar {
+  background: linear-gradient(90deg, var(--title-bg), #1084d0);
+}
+.title-bar-newyear {
+  background: linear-gradient(90deg, #7a1f1f, #c0392b) !important;
+}
+.title-text {
+  flex: 1; white-space: nowrap; overflow: hidden;
+  text-overflow: ellipsis; padding-left: 4px;
+}
+.title-buttons { display: flex; gap: 2px; }
+.title-buttons button {
+  width: 16px; height: 14px; padding: 0; font-size: 10px; line-height: 1;
+  background: var(--btn-bg); border: 1px solid;
+  border-color: var(--win-light) var(--win-darker) var(--win-darker) var(--win-light);
+  color: #000; cursor: pointer;
+  display: flex; align-items: center; justify-content: center;
+}
+.title-buttons button:active {
+  border-color: var(--win-darker) var(--win-light) var(--win-light) var(--win-darker);
+}
+.title-buttons .btn-close:hover { background: #e81123; color: #fff; }
+
+.window-body {
+  padding: 10px; overflow: auto; max-height: 70vh;
+  font-size: 12px; color: #000;
+}
+.window-body h2 {
+  font-size: 14px; margin: 10px 0 6px; color: #000080;
+  border-bottom: 1px solid #808080; padding-bottom: 2px;
+}
+.window-body p { margin: 6px 0; line-height: 1.5; }
+
+.links-list { list-style: none; padding: 0; margin: 8px 0; }
+.links-list li { margin: 4px 0; }
+.links-list a { color: #0000ff; text-decoration: underline; cursor: pointer; }
+.links-list a:hover { color: #ff0000; }
+.links-list a:visited { color: #800080; }
+
+.coming-soon {
+  background: #ffffcc; border: 1px dashed #808080; padding: 8px;
+  text-align: center; font-weight: bold; color: #cc0000;
+}
+.empty-list {
+  border: 1px inset #808080; background: #ffffff; padding: 10px; margin-top: 10px;
+}
+.empty-list-title { font-weight: bold; margin-bottom: 6px; }
+.empty-list-item { color: #808080; font-style: italic; }
+
+/* ---------- FAQ ---------- */
+.faq { display: flex; flex-direction: column; gap: 4px; }
+.faq-item { border: 1px solid #808080; background: #ffffff; }
+.faq-question {
+  padding: 6px 8px; background: var(--btn-bg); cursor: pointer;
+  font-weight: bold; display: flex; justify-content: space-between;
+  align-items: center; border: 1px solid;
+  border-color: var(--win-light) var(--win-darker) var(--win-darker) var(--win-light);
+}
+.faq-question:hover { background: #d0d0d0; }
+.faq-arrow { font-size: 10px; transition: transform 0.2s; }
+.faq-item.open .faq-arrow { transform: rotate(90deg); }
+.faq-answer {
+  padding: 8px; display: none; border-top: 1px solid #808080; line-height: 1.5;
+}
+.faq-item.open .faq-answer { display: block; }
+
+/* ---------- Настройки ---------- */
+.settings-row { display: flex; align-items: center; gap: 10px; margin: 10px 0; }
+.settings-row label { min-width: 180px; }
+.win-btn {
+  padding: 4px 12px; background: var(--btn-bg);
+  border: 1px solid;
+  border-color: var(--win-light) var(--win-darker) var(--win-darker) var(--win-light);
+  color: var(--btn-fg); cursor: pointer;
+  font-family: inherit; font-size: 12px;
+}
+.win-btn:active {
+  border-color: var(--win-darker) var(--win-light) var(--win-light) var(--win-darker);
+}
+select {
+  padding: 2px 4px; background: #ffffff;
+  border: 1px inset #808080; font-family: inherit; font-size: 12px;
+}
+
+/* ---------- Панель задач ---------- */
+.taskbar {
+  position: absolute; bottom: 0; left: 0; right: 0; height: 30px;
+  background: var(--taskbar-bg);
+  border-top: 1px solid var(--win-light);
+  display: flex; align-items: center; z-index: 1000; font-size: 12px;
+}
+.start-btn {
+  display: flex; align-items: center; gap: 6px;
+  height: 26px; padding: 0 10px;
+  background: var(--start-bg);
+  border: 1px solid;
+  border-color: var(--win-light) var(--win-darker) var(--win-darker) var(--win-light);
+  font-weight: bold; font-family: inherit; font-size: 12px;
+  color: var(--taskbar-fg); cursor: pointer;
+}
+.start-btn:active {
+  border-color: var(--win-darker) var(--win-light) var(--win-light) var(--win-darker);
+}
+[data-theme="winxp"] .start-btn {
+  background: linear-gradient(180deg, #3c8a3c, #2d6e2d);
+  color: #ffffff; border-color: #5cb85c #1a4a1a #1a4a1a #5cb85c;
+  border-radius: 0 8px 8px 0; font-style: italic;
+}
+
+.start-flag-img,
+.boot-logo-img,
+.start-menu-avatar,
+.desktop-icon .icon-img img,
+.ny-snowman img {
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+  -ms-interpolation-mode: nearest-neighbor;
+}
+.start-flag-img {
+  width: 16px; height: 16px;
+  flex-shrink: 0; object-fit: contain; display: block;
+}
+.start-menu-avatar {
+  width: 64px; height: 32px;
+  flex-shrink: 0; object-fit: contain;
+  border: 1px solid #fff; background: #000; display: block;
+}
+.boot-logo-img {
+  width: 260px; height: auto; max-height: 90px;
+  object-fit: contain; display: block; margin: 0 auto 10px;
+}
+
+.taskbar-sep {
+  width: 2px; height: 20px; background: #808080; margin: 0 4px;
+}
+.taskbar-windows {
+  flex: 1; display: flex; gap: 2px; overflow: hidden; padding: 0 4px;
+}
+.taskbar-window-btn {
+  height: 24px; padding: 0 8px;
+  background: var(--btn-bg);
+  border: 1px solid;
+  border-color: var(--win-light) var(--win-darker) var(--win-darker) var(--win-light);
+  color: var(--btn-fg); font-size: 11px; cursor: pointer;
+  max-width: 140px; overflow: hidden; text-overflow: ellipsis;
+  white-space: nowrap; font-family: inherit;
+}
+.taskbar-window-btn.active {
+  border-color: var(--win-darker) var(--win-light) var(--win-light) var(--win-darker);
+  font-weight: bold;
+}
+.tray {
+  display: flex; align-items: center; gap: 6px;
+  padding: 0 8px; height: 100%;
+  border-left: 1px solid #808080;
+}
+.tray-icon {
+  cursor: pointer; font-size: 14px; padding: 2px; user-select: none;
+}
+.tray-icon:hover { background: rgba(255,255,255,0.2); }
+.tray-clock {
+  font-size: 12px; min-width: 44px; text-align: center;
+  color: var(--taskbar-fg);
+}
+.tray-ny {
+  font-size: 11px; white-space: nowrap; padding: 0 4px;
+  color: var(--taskbar-fg);
+}
+
+/* ---------- Меню Пуск ---------- */
+.start-menu {
+  position: absolute; bottom: 30px; left: 0; width: 260px;
+  background: var(--win-bg);
+  border: 2px solid;
+  border-color: var(--win-light) var(--win-darker) var(--win-darker) var(--win-light);
+  z-index: 2000; display: flex; flex-direction: column;
+  animation: menu-open 0.15s ease-out;
+}
+@keyframes menu-open {
+  from { transform: translateY(8px); opacity: 0; }
+  to   { transform: translateY(0);   opacity: 1; }
+}
+.start-menu-header {
+  background: linear-gradient(90deg, var(--title-bg), #1084d0);
+  color: #ffffff; padding: 10px;
+  display: flex; align-items: center; gap: 8px; font-weight: bold;
+  min-height: 52px;
+}
+.start-menu-items { display: flex; flex-direction: column; }
+.start-item {
+  padding: 8px 12px; cursor: pointer; font-size: 12px;
+  color: #000; border-bottom: 1px solid #d0d0d0;
+}
+.start-item:hover { background: #000080; color: #ffffff; }
+.start-shutdown { border-top: 2px solid #808080; margin-top: 4px; }
+
+/* ---------- Плеер ---------- */
+.player {
+  position: absolute; bottom: 40px; right: 10px; width: 300px;
+  background: #2a2a2a;
+  border: 2px solid;
+  border-color: #808080 #404040 #404040 #808080;
+  color: #00ff00;
+  font-family: "Courier New", monospace;
+  font-size: 11px; z-index: 1500;
+}
+.player-header {
+  display: flex; justify-content: space-between; align-items: center;
+  background: linear-gradient(90deg, #000080, #1084d0);
+  color: #fff; padding: 2px 6px; font-size: 11px;
+}
+.player-close {
+  background: #c0c0c0; border: 1px solid #808080; color: #000;
+  cursor: pointer; width: 16px; height: 14px; font-size: 10px; padding: 0;
+}
+.player-display {
+  background: #000; padding: 4px 6px;
+  display: flex; justify-content: space-between;
+  border-bottom: 1px solid #404040;
+}
+.player-track {
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 210px;
+}
+.player-time { color: #00ff00; }
+.player-progress {
+  height: 6px; background: #1a1a1a; border-bottom: 1px solid #404040;
+  cursor: pointer;
+}
+.player-progress-fill {
+  height: 100%; width: 0%;
+  background: linear-gradient(90deg, #00ff00, #00aa00);
+}
+.player-controls { display: flex; gap: 2px; padding: 4px; background: #3a3a3a; }
+.player-controls button {
+  flex: 1; background: #505050; border: 1px solid;
+  border-color: #808080 #202020 #202020 #808080;
+  color: #00ff00; cursor: pointer; font-size: 10px; padding: 3px;
+}
+.player-controls button:hover { background: #606060; }
+.player-controls button:active {
+  border-color: #202020 #808080 #808080 #202020;
+}
+.player-volume {
+  display: flex; align-items: center; gap: 4px;
+  padding: 2px 6px; background: #3a3a3a; border-top: 1px solid #404040;
+}
+.player-volume input[type="range"] {
+  flex: 1; height: 12px; accent-color: #00ff00;
+}
+
+.player-list {
+  max-height: 200px; overflow-y: auto;
+  background: #1a1a1a; border-top: 1px solid #404040;
+}
+.player-group {
+  padding: 3px 6px;
+  background: #0d3b0d;
+  color: #aaffaa;
+  font-size: 10px;
+  border-bottom: 1px solid #2a5a2a;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  position: sticky; top: 0;
+}
+.player-list-item {
+  padding: 4px 6px 4px 14px;
+  cursor: pointer;
+  border-bottom: 1px solid #333;
+  color: #00cc00;
+  display: flex; justify-content: space-between; gap: 6px;
+}
+.player-list-item:hover { background: #003300; }
+.player-list-item.active { background: #006600; color: #00ff00; }
+.player-list-item .pl-dur {
+  color: #009900; font-size: 10px; flex-shrink: 0;
+}
+
+/* ---------- BSOD ---------- */
+.bsod {
+  position: fixed; inset: 0; background: #0000aa; color: #ffffff;
+  font-family: "Courier New", monospace; font-size: 14px;
+  z-index: 9999; display: flex; align-items: center; justify-content: center;
+  padding: 40px;
+}
+.bsod-content { max-width: 800px; line-height: 1.6; }
+.bsod-content p { margin: 10px 0; }
+.bsod-press { margin-top: 30px; }
+.bsod-caret { animation: caret-blink 1s steps(2) infinite; }
+@keyframes caret-blink { 50% { opacity: 0; } }
+.bsod-btn {
+  background: #ffffff; color: #0000aa; border: none;
+  padding: 2px 8px; font-family: inherit; font-size: 14px;
+  cursor: pointer; font-weight: bold;
+}
+.bsod-btn:hover { background: #dddddd; }
+.bsod-timer { color: #ffff00; margin-top: 20px; font-size: 12px; }
+
+/* ---------- Boot screen ---------- */
+.boot-screen {
+  position: fixed; inset: 0; background: #000000; z-index: 10000;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  color: #ffffff; font-family: "Tahoma", sans-serif;
+}
+.boot-logo { text-align: center; margin-bottom: 30px; }
+.boot-title { font-size: 28px; font-weight: bold; letter-spacing: 2px; }
+.boot-subtitle { font-size: 14px; color: #c0c0c0; margin-top: 4px; }
+.boot-loading { font-size: 12px; color: #c0c0c0; margin-bottom: 8px; }
+.boot-bar { width: 200px; height: 10px; background: #333; border: 1px solid #808080; }
+.boot-bar-fill {
+  width: 0%; height: 100%; background: #00a000;
+  animation: boot-load 2s linear forwards;
+}
+@keyframes boot-load {
+  from { width: 0%; }
+  to { width: 100%; }
+}
+
+/* ---------- Скроллбары ---------- */
+.window-body::-webkit-scrollbar,
+.player-list::-webkit-scrollbar { width: 16px; background: #c0c0c0; }
+.window-body::-webkit-scrollbar-thumb,
+.player-list::-webkit-scrollbar-thumb {
+  background: #c0c0c0; border: 1px solid;
+  border-color: #ffffff #808080 #808080 #ffffff;
+}
+.window-body::-webkit-scrollbar-button,
+.player-list::-webkit-scrollbar-button {
+  background: #c0c0c0; border: 1px solid;
+  border-color: #ffffff #808080 #808080 #ffffff;
+  height: 16px;
+}
+
+/* ---------- Новогодние стили ---------- */
+.garland {
+  display: flex; justify-content: space-between;
+  padding: 0 6px; margin: -4px -4px 8px; height: 16px;
+}
+.garland span {
+  width: 10px; height: 10px; border-radius: 50%;
+  background: #ff3030; box-shadow: 0 0 6px #ff3030;
+  animation: lamp 1.2s infinite;
+}
+.garland span:nth-child(2n) { background: #ffd700; box-shadow: 0 0 6px #ffd700; animation-delay: 0.15s; }
+.garland span:nth-child(3n) { background: #40a0ff; box-shadow: 0 0 6px #40a0ff; animation-delay: 0.3s; }
+.garland span:nth-child(4n) { background: #40ff80; box-shadow: 0 0 6px #40ff80; animation-delay: 0.45s; }
+@keyframes lamp {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50%      { opacity: 0.45; transform: scale(0.85); }
+}
+
+.newyear-body { text-align: center; }
+.ny-text { margin: 10px 0 14px; line-height: 1.6; }
+.ny-countdown { display: flex; justify-content: center; gap: 8px; margin: 10px 0; }
+.ny-cell {
+  min-width: 56px; padding: 6px 4px;
+  background: #0b2545; color: #fff;
+  border: 2px solid; border-color: #9fb3c8 #404040 #404040 #9fb3c8;
+  font-family: "Courier New", monospace;
+}
+.ny-cell b { display: block; font-size: 18px; color: #ffd700; }
+.ny-cell span { font-size: 10px; color: #cfe0f2; }
+.ny-snowman { margin: 6px auto; }
+.ny-snowman img {
+  display: block; margin: 0 auto;
+  max-height: 140px; width: auto;
+}
+.ny-actions { display: flex; justify-content: center; gap: 8px; margin-top: 10px; }
+
+.taskbar-garland {
+  display: flex; align-items: center; gap: 4px; padding: 0 6px;
+}
+.taskbar-garland span {
+  width: 6px; height: 6px; border-radius: 50%;
+  background: #ff3030; box-shadow: 0 0 4px #ff3030;
+  animation: lamp 1.2s infinite;
+}
+.taskbar-garland span:nth-child(2n) { background: #ffd700; box-shadow: 0 0 4px #ffd700; animation-delay: 0.2s; }
+.taskbar-garland span:nth-child(3n) { background: #40a0ff; box-shadow: 0 0 4px #40a0ff; animation-delay: 0.4s; }
+
+.confetti-canvas {
+  position: fixed; inset: 0; pointer-events: none; z-index: 15000;
+}
+
+/* ---------- Адаптивность ---------- */
+@media (max-width: 700px) {
+  .tray-ny, .taskbar-garland { display: none; }
+  .ny-cell { min-width: 44px; }
+}
+@media (max-width: 600px) {
+  .desktop-icons { flex-direction: row; flex-wrap: wrap; gap: 8px; }
+  .desktop-icon { width: 64px; }
+  .desktop-icon .icon-img,
+  .desktop-icon .icon-img img { width: 32px; height: 32px; }
+  .window { min-width: 260px; max-width: 95vw; }
+  .start-menu { width: 220px; }
+  .player { width: 240px; }
+}
