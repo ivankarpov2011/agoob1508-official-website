@@ -10,7 +10,7 @@
 }
 
 /* ═══════════════════════════════════════════════════════════
-   СТИЛИ РЕТРО-САЙТА — FINAL v1.0
+   СТИЛИ РЕТРО-САЙТА — FINAL v1.1 (Декабрьский режим)
    ═══════════════════════════════════════════════════════════ */
 
 * { box-sizing: border-box; }
@@ -573,6 +573,16 @@ select {
 
 .confetti-canvas {
   position: fixed; inset: 0; pointer-events: none; z-index: 15000;
+}
+
+/* ---------- Скрытие новогодних элементов вне декабря ---------- */
+body.not-december .desktop-icon-newyear,
+body.not-december .start-item[data-open="newyear"],
+body.not-december .tray-ny,
+body.not-december .taskbar-garland,
+body.not-december #snow-canvas,
+body.not-december #window-newyear {
+  display: none !important;
 }
 
 /* ---------- Адаптивность ---------- */
