@@ -1,13 +1,18 @@
 /* ═══════════════════════════════════════════════════════════
-   СКРИПТЫ РЕТРО-САЙТА — FINAL v1.0
+   СКРИПТЫ РЕТРО-САЙТА — FINAL v1.1 (Декабрьский режим)
    ═══════════════════════════════════════════════════════════ */
 "use strict";
 
 /* ---------- Состояние ---------- */
+const isDecember     = new Date().getMonth() === 11 || location.search.includes("ny=1");
 let soundEnabled     = localStorage.getItem("retro_sound") !== "0";
-let snowEnabled      = localStorage.getItem("retro_snow")  !== "0";
+let snowEnabled      = isDecember && (localStorage.getItem("retro_snow") !== "0");
 let currentTheme     = localStorage.getItem("retro_theme") || "win95";
+if (!isDecember && currentTheme === "newyear") currentTheme = "win95";
+
 let currentWallpaper = localStorage.getItem("retro_wallpaper") || "default";
+if (!isDecember && currentWallpaper === "snow") currentWallpaper = "default";
+
 const openWindows = new Set();
 let bsodTimer = null;
 
@@ -158,6 +163,7 @@ const Music = {
 
 /* ---------- Темы и обои ---------- */
 function applyTheme(theme) {
+  if (!isDecember && theme === "newyear") theme = "win95";
   document.documentElement.setAttribute("data-theme", theme);
   currentTheme = theme;
   localStorage.setItem("retro_theme", theme);
@@ -166,6 +172,7 @@ function applyTheme(theme) {
   if (currentWallpaper === "default" && dom.desktop) dom.desktop.removeAttribute("data-wallpaper");
 }
 function applyWallpaper(wp) {
+  if (!isDecember && wp === "snow") wp = "default";
   currentWallpaper = wp;
   localStorage.setItem("retro_wallpaper", wp);
   if (!dom.desktop) return;
@@ -183,6 +190,7 @@ function updateClock() {
                           String(now.getMinutes()).padStart(2, "0");
 }
 function updateNewYearCountdown() {
+  if (!isDecember) return;
   const now = new Date();
   let year = now.getFullYear();
   let target = new Date(year + 1, 0, 1, 0, 0, 0);
@@ -204,6 +212,7 @@ function updateNewYearCountdown() {
 
 /* ---------- Окна ---------- */
 function openWindow(id) {
+  if (!isDecember && id === "newyear") { showBSOD(); return; }
   const win = $("window-" + id);
   if (!win) return;
   win.style.display = "flex";
@@ -311,7 +320,7 @@ const faqData = [
   { q: "Где можно поиграть в ваши игры?", a: "Игры пока в разработке. Ссылки на GameJolt и Itch.io появятся позже." },
   { q: "Какие технологии использованы?", a: "Только HTML5, CSS3 и Vanilla JavaScript — без фреймворков и CDN." },
   { q: "Откуда звуки Windows?", a: "Звуки лежат в Assets/sounds — они были сгенерированы через Web Audio API." },
-  { q: "Можно ли сменить тему?", a: "Да! Иконка 🎨 в трее или Настройки через Пуск. Доступны 95/98, 2000/ME, XP и новогодняя Snow." },
+  { q: "Можно ли сменить тему?", a: "Да! Иконка 🎨 в трее или Настройки через Пуск. Доступны 95/98, 2000/ME и XP (а в декабре — ещё и новогодняя Snow)." },
   { q: "Что происходит при неправильном URL?", a: "Показывается синий экран смерти (BSOD) с кодом STOP: 0x0000007B." },
   { q: "Можно ли слушать музыку?", a: "Да! В трее иконка ♪ открывает плеер с 7 треками: CS 1.6, Half-Life 1 (3 трека) и The Neverhood (3 трека)." },
   { q: "Как связаться с автором?", a: "Ссылки на YouTube, X, Telegram, GameJolt, Itch.io, VK, Scratch и SoundCloud — в окне «О проекте»." }
@@ -382,7 +391,10 @@ function initStartMenu() {
 }
 
 /* ---------- Роутинг + BSOD ---------- */
-const validRoutes = ["about", "games", "faq", "settings", "newyear"];
+const validRoutes = isDecember
+  ? ["about", "games", "faq", "settings", "newyear"]
+  : ["about", "games", "faq", "settings"];
+
 function handleRoute() {
   const hash = location.hash.replace(/^#\/?/, "") || "";
   if (hash === "") { hideBSOD(); return; }
@@ -427,6 +439,7 @@ function toggleSound() {
   else Sounds.play("click");
 }
 function toggleSnow() {
+  if (!isDecember) return;
   snowEnabled = !snowEnabled;
   localStorage.setItem("retro_snow", snowEnabled ? "1" : "0");
   if (dom.snowBtn) dom.snowBtn.textContent = snowEnabled ? "Вкл" : "Выкл";
@@ -434,6 +447,7 @@ function toggleSnow() {
 
 /* ---------- Снегопад ---------- */
 function initSnow() {
+  if (!isDecember) return;
   const canvas = dom.snowCanvas;
   if (!canvas) return;
   const ctx = canvas.getContext("2d");
@@ -574,6 +588,18 @@ window.addEventListener("load", () => {
   dom.snowBtn        = $("snow-toggle-btn");
   dom.snowCanvas     = $("snow-canvas");
 
+  /* Очистка новогодних элементов вне декабря */
+  if (!isDecember) {
+    document.body.classList.add("not-december");
+    document.querySelectorAll(
+      '.desktop-icon[data-open="newyear"], .start-item[data-open="newyear"], .tray-ny, .taskbar-garland, option[value="newyear"], option[value="snow"]'
+    ).forEach(el => el.remove());
+
+    if (dom.snowBtn && dom.snowBtn.closest(".settings-row")) {
+      dom.snowBtn.closest(".settings-row").remove();
+    }
+  }
+
   setTimeout(() => {
     const boot = $("boot-screen");
     if (boot) {
@@ -587,24 +613,25 @@ window.addEventListener("load", () => {
     if (dom.snowBtn)   dom.snowBtn.textContent   = snowEnabled ? "Вкл" : "Выкл";
     updateClock();
     setInterval(updateClock, 1000);
-    updateNewYearCountdown();
-    setInterval(updateNewYearCountdown, 1000);
+
+    if (isDecember) {
+      updateNewYearCountdown();
+      setInterval(updateNewYearCountdown, 1000);
+      initSnow();
+    }
+
     renderFAQ();
     Music.init();
     Music.renderList();
-    initSnow();
     handleRoute();
     if (dom.playerVolume) dom.playerVolume.value = Music.volume;
-    const now = new Date();
-    if (now.getMonth() === 0 && now.getDate() === 1 && now.getHours() < 1) {
-      setTimeout(playFireworks, 1500);
-      setTimeout(playBells, 2500);
-    }
     Sounds.play("open");
   }, 2200);
 });
 
 document.addEventListener("DOMContentLoaded", () => {
+  if (!isDecember) document.body.classList.add("not-december");
+
   /* Иконки */
   document.querySelectorAll(".desktop-icon").forEach(icon => {
     const open = () => { const id = icon.dataset.open; if (id) openWindow(id); };
@@ -654,7 +681,9 @@ document.addEventListener("DOMContentLoaded", () => {
     if (!isVisible) Music.renderList();
   });
   $("tray-theme").addEventListener("click", () => {
-    const themes = ["win95", "win2000", "winxp", "newyear"];
+    const themes = isDecember
+      ? ["win95", "win2000", "winxp", "newyear"]
+      : ["win95", "win2000", "winxp"];
     applyTheme(themes[(themes.indexOf(currentTheme) + 1) % themes.length]);
     Sounds.play("click");
   });
